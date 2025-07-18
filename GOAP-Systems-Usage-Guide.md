@@ -2,46 +2,19 @@
 
 The Goal-Oriented Action Planning (GOAP) system provides intelligent, extensible AI behavior for your enemies. It works alongside your existing AI system, with GOAP as the primary system and legacy AI as fallback.
 
-## Basic Integration
-
-1. **Add GOAP module to core/mod.rs:**
-```rust
-pub mod goap;
-pub use goap::*;
-```
-
-2. **Update main.rs systems:**
-```rust
-// GOAP AI Systems (primary)
-goap::goap_ai_system,
-ai::goap_sound_detection_system,
-// Legacy AI Systems (fallback)
-ai::legacy_enemy_ai_system,
-ai::sound_detection_system,
-```
-
-3. **Spawn enemies with GOAP:**
-```rust
-commands.spawn((
-    // ... existing components
-    AIState::default(),      // Legacy AI
-    GoapAgent::default(),    // GOAP AI
-));
-```
-
 ## Key Features
 
-### 🎯 **Goal-Driven Behavior**
+### **Goal-Driven Behavior**
 - Enemies automatically prioritize goals based on situation
 - Dynamic replanning when conditions change
 - Extensible goal system
 
-### 🔧 **Modular Actions**
+### **Modular Actions**
 - Easy to add new behaviors
 - Cost-based action selection
 - Precondition/effect system ensures logical behavior
 
-### 🧠 **Smart Planning**
+### **Smart Planning**
 - Backward chaining planner
 - Handles complex multi-step plans
 - Automatic fallback to simpler goals
@@ -136,13 +109,13 @@ SquadMember {
 
 ## Best Practices
 
-### ✅ Do:
+### Do:
 - Keep actions atomic and focused
 - Use meaningful cost values (1.0-5.0 range)
 - Test with debug visualization enabled
 - Add preconditions for safety
 
-### ❌ Don't:
+### Don't:
 - Create circular dependencies in actions
 - Use extremely high/low costs (breaks planning)
 - Forget to handle action execution
